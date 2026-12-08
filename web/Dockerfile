@@ -36,4 +36,4 @@ USER root
 WORKDIR /var/opt/memos
 ENV TZ="UTC" MEMOS_PORT="5230"
 EXPOSE 5230
-ENTRYPOINT ["/bin/sh", "-c", "export MEMOS_PORT=\"${MEMOS_PORT:-$PORT}\"; exec /usr/local/memos/memos"]
+ENTRYPOINT ["/bin/sh", "-c", "host=$(echo \"$MEMOS_DSN\" | sed -n 's|.*@\\([a-zA-Z0-9.-]*\\):.*|\\1|p'); until getent hosts \"$host\" >/dev/null 2>&1; do echo \"waiting for db host $host\"; sleep 2; done; export MEMOS_PORT=\"${MEMOS_PORT:-$PORT}\"; exec /usr/local/memos/memos"]
