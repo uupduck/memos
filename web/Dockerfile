@@ -29,7 +29,7 @@ RUN commit_sha=$(git rev-parse --short HEAD) && \
 FROM alpine:3.21
 RUN apk add --no-cache tzdata ca-certificates su-exec && \
     addgroup -g 10001 -S nonroot && adduser -u 10001 -S -G nonroot -h /var/opt/memos nonroot && \
-    mkdir -p /var/opt/memos /usr/local/memos && chown -R nonroot:nonroot /var/opt/memos
+    mkdir -p /var/opt/memos /usr/local/memos && chmod -R 777 /var/opt/memos
 COPY --from=backend /src/repo/memos /usr/local/memos/memos
 COPY --from=backend --chmod=755 /src/repo/scripts/entrypoint.sh /usr/local/memos/entrypoint.sh
 USER root
