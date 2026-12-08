@@ -36,4 +36,4 @@ USER root
 WORKDIR /var/opt/memos
 ENV TZ="UTC" MEMOS_PORT="5230"
 EXPOSE 5230
-ENTRYPOINT ["/usr/local/memos/entrypoint.sh", "/usr/local/memos/memos"]
+ENTRYPOINT ["/bin/sh", "-c", "export MEMOS_PORT=\"${MEMOS_PORT:-$PORT}\"; exec /usr/local/memos/entrypoint.sh /usr/local/memos/memos"]
