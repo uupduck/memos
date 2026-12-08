@@ -9,7 +9,7 @@ RUN corepack enable
 COPY package.json pnpm-lock.yaml ./
 RUN --mount=type=cache,target=/root/.pnpm-store pnpm fetch
 COPY . .
-RUN pnpm build
+RUN CI=true pnpm build
 
 FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine AS backend
 WORKDIR /src
