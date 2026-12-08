@@ -16,9 +16,7 @@ WORKDIR /src
 RUN apk add --no-cache git ca-certificates
 RUN git clone --depth 1 https://github.com/uupduck/memos.git repo
 WORKDIR /src/repo
-COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
-COPY . .
 COPY --from=web /web/dist ./server/frontend/dist
 ARG TARGETOS TARGETARCH VERSION=dev COMMIT=unknown
 RUN --mount=type=cache,target=/go/pkg/mod \
