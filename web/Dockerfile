@@ -18,12 +18,11 @@ RUN git clone --depth 1 https://github.com/uupduck/memos.git repo
 WORKDIR /src/repo
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
 COPY --from=web /web/dist ./server/frontend/dist
-ARG TARGETOS TARGETARCH VERSION=dev COMMIT=unknown
-RUN --mount=type=cache,target=/go/pkg/mod \
-    --mount=type=cache,target=/root/.cache/go-build \
+ARG TARGETOS TARGETARCH
+RUN commit_sha=$(git rev-parse --short HEAD) && \
     CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
     go build -trimpath \
-      -ldflags="-s -w -X github.com/usememos/memos/internal/version.Version=${VERSION} -X github.com/usememos/memos/internal/version.Commit=${COMMIT} -extldflags '-static'" \
+      -ldflags="-s -w -X github.com/usememos/memos/internal/version.Version=26.12.8-dev.${commit_sha:0:7} -X github.com/usememos/memos/internal/version.Commit=${commit_sha} -extldflags '-static'" \
       -tags netgo,osusergo \
       -o memos ./cmd/memos
 
